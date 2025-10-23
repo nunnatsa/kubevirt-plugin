@@ -56,7 +56,7 @@ jobs:
           GITHUB_TOKEN: "${{ secrets.BOT_PAT }}"
         with:
           platforms: ${{ matrix.platform }}
-          tags: ${{env.REGISTRY_IMAGE}}
+          tags: ${{env.REGISTRY_IMAGE}}-${{ env.PLATFORM_PAIR }}
           labels: ${{ steps.meta.outputs.labels }}
           outputs: type=image,push-by-digest=true,name-canonical=true,push=true
 
